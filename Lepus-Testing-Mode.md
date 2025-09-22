@@ -25,44 +25,6 @@ Lepus::Testing::Exchange['my_exchange'].clear_messages
 Lepus::Testing.disable!
 ```
 
-## RSpec Matchers
-
-Lepus provides RSpec matchers for testing message publishing:
-
-```ruby
-# Basic usage
-expect { MyProducer.publish(message) }.to lepus_publish_message
-
-# Specific number of messages
-expect {
-  MyProducer.publish("message 1")
-  MyProducer.publish("message 2")
-}.to lepus_publish_message(2)
-
-# Specific exchange
-expect { MyProducer.publish(message) }.to lepus_publish_message.to_exchange("my_exchange")
-
-# Specific routing key
-expect { MyProducer.publish(message, routing_key: "user.created") }
-  .to lepus_publish_message.with_routing_key("user.created")
-
-# Specific payload
-expect { MyProducer.publish({ user_id: 123 }) }
-  .to lepus_publish_message.with(a_hash_including(user_id: 123))
-
-# Combined expectations
-expect { MyProducer.publish({ user_id: 123 }, routing_key: "user.created") }
-  .to lepus_publish_message
-    .to_exchange("my_exchange")
-    .with_routing_key("user.created")
-    .with(a_hash_including(user_id: 123))
-
-# Negative expectations
-expect {
-  # Do nothing
-}.not_to lepus_publish_message
-```
-
 ## API Reference
 
 ### Lepus::Testing
@@ -154,17 +116,43 @@ class ActiveSupport::TestCase
 end
 ```
 
-## Examples
+## RSpec Matchers
 
-See `examples/testing_example.rb` for a complete working example.
+Lepus provides RSpec matchers for testing message publishing:
 
-## Notes
+```ruby
+# Basic usage
+expect { MyProducer.publish(message) }.to lepus_publish_message
 
-- The testing module is **optional** and must be explicitly required with `require 'lepus/testing'`
-- Fake publishing mode only works when explicitly enabled
-- Messages are stored in memory and will be lost when the process exits
-- When the testing module is required, it automatically overrides the Publisher methods using method aliasing
-- Producers must be enabled using `Lepus::Producers.enable!` for messages to be published
+# Specific number of messages
+expect {
+  MyProducer.publish("message 1")
+  MyProducer.publish("message 2")
+}.to lepus_publish_message(2)
+
+# Specific exchange
+expect { MyProducer.publish(message) }.to lepus_publish_message.to_exchange("my_exchange")
+
+# Specific routing key
+expect { MyProducer.publish(message, routing_key: "user.created") }
+  .to lepus_publish_message.with_routing_key("user.created")
+
+# Specific payload
+expect { MyProducer.publish({ user_id: 123 }) }
+  .to lepus_publish_message.with(a_hash_including(user_id: 123))
+
+# Combined expectations
+expect { MyProducer.publish({ user_id: 123 }, routing_key: "user.created") }
+  .to lepus_publish_message
+    .to_exchange("my_exchange")
+    .with_routing_key("user.created")
+    .with(a_hash_including(user_id: 123))
+
+# Negative expectations
+expect {
+  # Do nothing
+}.not_to lepus_publish_message
+```
 
 ## Consumer Testing
 
