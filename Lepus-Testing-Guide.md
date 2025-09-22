@@ -33,21 +33,33 @@ When testing, enable the fake publisher so that producers do not hit RabbitMQ. P
 
 Add the testing helpers and enable producers for your test suite.
 
-RSpec (`spec_helper.rb`):
+RSpec (`spec/support/hooks/lepus_testing.rb`):
 ```ruby
-require "lepus/testing"
+require 'lepus/testing'
 
-RSpec.configure do |config|
-  config.before(:each) do
-    Lepus::Testing.fake_publisher!
-    Lepus::Testing.clear_all_messages!
-    Lepus::Producers.enable!
-  end
+module Hooks
+  module LepusTesting
+    extend ActiveSupport::Concern
 
-  config.after(:each) do
-    Lepus::Testing.disable!
+    included do
+      before(:suite) do
+        ::Lepus::Testing.fake_publisher!
+        ::Lepus::Producers.enable!
+      end
+
+      before do |example|
+        if example.metadata[:lepus]
+          ::Lepus::Testing.clear_all_messages!
+        end
+      end
+    end
   end
 end
+
+RSpec.configure do |config|
+  config.include Hooks::LepusTesting
+end
+
 ```
 
 Minitest (e.g., `test_helper.rb`):
@@ -58,7 +70,6 @@ class ActiveSupport::TestCase
   setup do
     Lepus::Testing.fake_publisher!
     Lepus::Testing.clear_all_messages!
-    Lepus::Producers.enable!
   end
 
   teardown do
