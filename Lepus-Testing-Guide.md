@@ -43,14 +43,13 @@ module Hooks
 
     included do
       before(:suite) do
-        ::Lepus::Testing.fake_publisher!
-        ::Lepus::Producers.enable!
+
       end
 
-      before do |example|
-        if example.metadata[:lepus]
-          ::Lepus::Testing.clear_all_messages!
-        end
+      before do
+        ::Lepus::Testing.fake_publisher!
+        ::Lepus::Producers.enable!
+        ::Lepus::Testing.clear_all_messages!
       end
     end
   end
