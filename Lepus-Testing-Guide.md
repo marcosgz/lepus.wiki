@@ -42,10 +42,6 @@ module Hooks
     extend ActiveSupport::Concern
 
     included do
-      before(:suite) do
-
-      end
-
       before do
         ::Lepus::Testing.fake_publisher!
         ::Lepus::Producers.enable!
