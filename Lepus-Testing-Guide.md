@@ -82,6 +82,7 @@ expect(MyProducer.messages.size).to eq(1) # shortcut per producer
 ```ruby
 # Any message
 expect { MyProducer.publish({}) }.to lepus_publish_message
+expect(MyProducer).to lepus_publish_message
 
 # Exact count
 expect {
