@@ -141,6 +141,7 @@ Lepus lets you execute `Lepus::Consumer` classes synchronously with realistic `L
 ```ruby
 require "lepus/testing"
 
+Lepus::Testing.consumer_raise_errors! # allow specs to observe errors instead of swallowing them, the `.enable!` can also be used instead
 result = Lepus::Testing.consumer_perform(MyConsumer, {"action" => "create"})
 # => :ack | :reject | :requeue | :nack
 ```
