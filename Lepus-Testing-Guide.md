@@ -39,8 +39,12 @@ require 'lepus/testing'
 
 RSpec.configure do |config|
   config.before do
-    ::Lepus::Testing.fake_publisher!
+    ::Lepus::Testing.enable!
     ::Lepus::Testing.clear_all_messages!
+  end
+
+  config.before do
+    ::Lepus::Testing.disable!
   end
 end
 
@@ -52,7 +56,7 @@ require "lepus/testing"
 
 class ActiveSupport::TestCase
   setup do
-    Lepus::Testing.fake_publisher!
+    Lepus::Testing.enable!
     Lepus::Testing.clear_all_messages!
   end
 
@@ -70,7 +74,7 @@ end
 ```ruby
 require "lepus/testing"
 
-Lepus::Testing.fake_publisher!
+Lepus::Testing.fake_publisher! # .enable! also activate fake publisher
 
 MyProducer.publish({user_id: 1}, routing_key: "users.created")
 
