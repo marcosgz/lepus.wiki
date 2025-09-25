@@ -1,5 +1,3 @@
-# Publisher
-
 `Lepus::Publisher` provides a low-level API to publish messages to a RabbitMQ exchange using the configured producer connection pool.
 
 ## Initialize
