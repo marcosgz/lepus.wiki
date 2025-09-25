@@ -1,4 +1,4 @@
-Configuration
+- Configuration
   - [Configuration](./Configuration)
   - [Processes & Connection Pool](./Processes-and-Connection-Pool)
   - [Supervisor](./Supervisor)
