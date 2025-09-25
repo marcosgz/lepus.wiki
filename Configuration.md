@@ -27,8 +27,8 @@ Options:
 ```ruby
 Lepus.configure do |config|
   config.worker(:default) do |w|
-    w.pool_size = 2
-    w.pool_timeout = 10.0
+    w.pool_size = 1
+    w.pool_timeout = 5.0
     w.before_fork { ActiveRecord::Base.clear_all_connections! }
     w.after_fork  { ActiveRecord::Base.establish_connection }
   end
