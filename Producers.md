@@ -1,3 +1,5 @@
+# Producers
+
 Lepus producers are lightweight classes that encapsulate exchange configuration and default publish options. They provide a clean API to publish messages using class or instance methods, and integrate with producer hooks for enabling/disabling publishing.
 
 ## Define a Producer
@@ -94,13 +96,16 @@ Configure a dedicated connection pool for publishers:
 ```ruby
 Lepus.configure do |config|
   config.producer do |c|
-    c.pool_size = 2
-    c.pool_timeout = 10.0
+    c.pool_size = 1
+    c.pool_timeout = 5.0
   end
   # Or inline
   # config.producer(pool_size: 1, pool_timeout: 5.0)
 end
 ```
+
+Note: The producer `pool_size` controls the number of Bunny connections (`Bunny::Session`). Bunny provides efficient channel pooling on top of a single connection, so a pool size of 1 is sufficient for most applications.
+
 
 ## Testing Producers
 
