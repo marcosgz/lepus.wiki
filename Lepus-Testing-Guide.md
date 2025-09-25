@@ -215,9 +215,14 @@ result = Lepus::Testing.consumer_perform(MyConsumer, message)
 ### API reference
 
 #### Lepus::Testing
+- `enable!` Enable fake publishing mode and consumer error re-raising.
+- `disable!` Disable fake publishing mode and consumer error re-raising
 - `fake_publisher!` Enable fake publishing mode.
-- `disable!` Disable fake publishing mode.
+- `fake_publisher_disable!` Disable fake publishing mode.
 - `fake_publisher_enabled?` Check if fake publishing is enabled.
+- `consumer_raise_errors!` When enabled, consumer exceptions are re-raised instead of being converted to :reject
+- `consumer_capture_errors!` Disable consumer error re-raising (default behavior converts to :reject)
+- `consumer_raise_errors?` Check if consumer errors should be re-raised in tests.
 - `clear_all_messages!` Clear all messages from all fake exchanges.
 - `exchanges` Return all fake exchanges as a `Hash<String, Exchange>`.
 - `exchange(name)` Get or create a fake exchange by `name`.
