@@ -1,7 +1,7 @@
 Workers are process-level units that host one or more consumer classes and manage their concurrent subscriptions. Each worker process can spawn multiple threads per consumer and uses a shared connection pool.
 
 
- Assign Consumers to Workers
+## Assign Consumers to Workers
 
 ```ruby
 Lepus.configure do |config|
@@ -26,7 +26,7 @@ end
 - Consumer config (class-level): `worker: { name:, threads: }` assigns the consumer to a named worker and sets thread count.
 
 
- Subscription Model
+## Subscription Model
 
 For each consumer class, a worker creates `threads` subscriptions:
 - Creates a channel per subscription with optional prefetch.
@@ -34,7 +34,7 @@ For each consumer class, a worker creates `threads` subscriptions:
 - Binds queues using provided routing keys and arguments.
 - Subscribes using a `Lepus::Consumers::Handler` which invokes middlewares and `perform`.
 
- Connection Pooling
+## Connection Pooling
 
 - Each worker holds a `Lepus::ConnectionPool` sized by worker's `pool_size`.
 - The pool size refers to **Bunny connections** (`Bunny::Session`), not channels.
@@ -42,16 +42,16 @@ For each consumer class, a worker creates `threads` subscriptions:
 - Channels are created via the pool (`with_connection { |bunny| bunny.create_channel(...) }`).
 - Publisher connections use a separate dedicated producer pool.
 
- Error Handling in Threads
+## Error Handling in Threads
 
 - Channel threads register `on_uncaught_exception` to delegate errors to `config.on_thread_error` (Rails Railtie sets this by default).
 - Unhandled errors during setup trigger a clean shutdown of the worker process so the supervisor can restart it.
 
- Graceful Shutdown
+## Graceful Shutdown
 
 - On shutdown, active subscriptions are cancelled and the worker’s connection pool is closed.
 
- Procline and Metadata
+## Procline and Metadata
 
 - Worker procline: `worker-<name>: <num_consumers> consumers`.
 - Metadata includes worker name and consumer class names for logging/visibility.
