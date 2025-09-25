@@ -13,7 +13,7 @@
   - [Consumer Middlewares](./Middlewares)
 
 - Testing
-  - [Testing](./Testing)
+  - [Testing Guide](./Testing-Guide)
 
 - CLI
   - [CLI](./CLI)
