@@ -9,7 +9,7 @@
 
 - Consumers
   - [Consumers](./Consumers)
-  - [Workers & Concurrency](./Workers-and-Concurrency)
+  - [Workers & Concurrency](./Workers-&-Concurrency)
   - [Consumer Middlewares](./Middlewares)
 
 - Testing
