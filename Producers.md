@@ -1,5 +1,3 @@
-# Producers
-
 Lepus producers are lightweight classes that encapsulate exchange configuration and default publish options. They provide a clean API to publish messages using class or instance methods, and integrate with producer hooks for enabling/disabling publishing.
 
 ## Define a Producer
