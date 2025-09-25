@@ -1,8 +1,8 @@
-### Publisher
+# Publisher
 
 `Lepus::Publisher` provides a low-level API to publish messages to a RabbitMQ exchange using the configured producer connection pool.
 
-#### Initialize
+## Initialize
 
 ```ruby
 publisher = Lepus::Publisher.new("my_exchange", type: :topic, durable: true)
@@ -10,7 +10,7 @@ publisher = Lepus::Publisher.new("my_exchange", type: :topic, durable: true)
 
 - Defaults: `{ type: :topic, durable: true, auto_delete: false }`.
 
-#### Publish
+## Publish
 
 ```ruby
 # Connection and channel are managed for you
@@ -29,7 +29,7 @@ end
 - Non-strings are JSON-encoded with `content_type: "application/json"`.
 - Additional publish options: `routing_key`, `headers`, `persistent`, `mandatory`, `immediate`, etc.
 
-#### Producer Connection Pool
+## Producer Connection Pool
 
 Configure the dedicated pool used by publishers:
 
@@ -39,7 +39,7 @@ Lepus.configure do |config|
 end
 ```
 
-#### Testing Mode
+## Testing Mode
 
 When `lepus/testing` is required:
 
@@ -53,6 +53,6 @@ Lepus::Testing.clear_all_messages!
 Lepus::Testing.disable!
 ```
 
-#### Related
+## Related
 
 - See `Producers` for a higher-level API around `Publisher`.
