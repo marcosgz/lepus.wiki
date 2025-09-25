@@ -1,3 +1,5 @@
+# Configuration
+
 Configure Lepus globally via `Lepus.configure` or Rails Railtie defaults.
 
 ## Basic
@@ -37,6 +39,8 @@ end
 ```
 
 - Worker attributes: `pool_size`, `pool_timeout`, `before_fork`, `after_fork`.
+- Each worker has its own connection pool (`Bunny::Session` connections).
+- Each consumer subscription gets a dedicated channel from the worker's pool.
 
 Consumers assign themselves with `worker: { name:, threads: }` in their `configure` call.
 
@@ -44,9 +48,9 @@ Consumers assign themselves with `worker: { name:, threads: }` in their `configu
 
 ```ruby
 Lepus.configure do |config|
-  config.producer(pool_size: 1, pool_timeout: 5.0)
+  config.producer(pool_size: 2, pool_timeout: 10.0)
   # or
-  config.producer { |c| c.pool_size = 1; c.pool_timeout = 5.0 }
+  config.producer { |c| c.pool_size = 2; c.pool_timeout = 10.0 }
 end
 ```
 
