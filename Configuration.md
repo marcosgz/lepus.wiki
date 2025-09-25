@@ -44,9 +44,9 @@ Consumers assign themselves with `worker: { name:, threads: }` in their `configu
 
 ```ruby
 Lepus.configure do |config|
-  config.producer(pool_size: 2, pool_timeout: 10.0)
+  config.producer(pool_size: 1, pool_timeout: 5.0)
   # or
-  config.producer { |c| c.pool_size = 2; c.pool_timeout = 10.0 }
+  config.producer { |c| c.pool_size = 1; c.pool_timeout = 5.0 }
 end
 ```
 
